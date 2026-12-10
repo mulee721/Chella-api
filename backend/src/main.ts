@@ -5,6 +5,7 @@ import { ValidationPipe } from '@nestjs/common';
 const PORT =3000;
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  app.enableCors();
   app.setGlobalPrefix('chella-api');
   app.useGlobalPipes(
     new ValidationPipe({
